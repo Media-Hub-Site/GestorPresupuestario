@@ -25,6 +25,7 @@ Base.metadata.create_all(bind=engine)
 
 from ui.main_window import MainWindow
 from ui.login_dialog import LoginDialog
+from core.updater import schedule_update_check
 
 
 def main():
@@ -38,6 +39,7 @@ def main():
 
     # Authentication flow
     login_dialog = LoginDialog()
+    schedule_update_check(None)
     if login_dialog.exec() == LoginDialog.DialogCode.Accepted:
         current_user = login_dialog.authenticated_user
         window = MainWindow(current_user=current_user)

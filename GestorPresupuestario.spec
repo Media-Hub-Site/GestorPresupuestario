@@ -1,4 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
+import os
 from pathlib import Path
 from PyInstaller.utils.hooks import collect_submodules
 
@@ -36,6 +37,9 @@ hidden_imports += collect_submodules("schemas")
 hidden_imports += collect_submodules("core")
 hidden_imports += collect_submodules("db")
 hidden_imports += collect_submodules("ui")
+
+if os.path.isfile('version.json'):
+    datas.append(('version.json', '.'))
 
 a = Analysis(
     [str(app_dir / "main.py")],
