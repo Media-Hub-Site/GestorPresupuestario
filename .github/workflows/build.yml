@@ -1,4 +1,4 @@
-name: Build and Release UnifySuite-GestorPresupuestario
+name: Build and Release GestorPresupuestario
 
 on:
   push:
@@ -103,7 +103,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag_name.outputs.TAG }}
-          name: UnifySuite-GestorPresupuestario ${{ steps.tag_name.outputs.TAG }}
+          name: GestorPresupuestario ${{ steps.tag_name.outputs.TAG }}
           files: |
             dist/GestorPresupuestario.exe
             GestorDePresupuesto-Windows.zip
