@@ -1,8 +1,8 @@
-﻿; Script de Inno Setup para Gestor Presupuestario (Media Hub)
+﻿; Script de Inno Setup para Gestor Presupuestario (UnifySuite)
 #define MyAppName "Gestor Presupuestario"
 #define MyAppVersion "1.0.0"
-#define MyAppPublisher "Media Hub (Alan Dave)"
-#define MyAppURL "https://github.com/Media-Hub-Site/GestorPresupuestario"
+#define MyAppPublisher "UnifySuite (Alan Dave)"
+#define MyAppURL "https://github.com/UnifySuite/GestorPresupuestario"
 #define MyAppExeName "GestorPresupuestario.exe"
 
 [Setup]

@@ -1,4 +1,4 @@
-name: Build and Release MediaHub-GestorPresupuestario
+name: Build and Release UnifySuite-GestorPresupuestario
 
 on:
   push:
@@ -56,8 +56,8 @@ jobs:
       - name: Sign Executable Binary (Code Signing)
         shell: pwsh
         env:
-          MEDIAHUB_CERT_BASE64: ${{ secrets.MEDIAHUB_CERT_BASE64 }}
-          MEDIAHUB_CERT_PASSWORD: ${{ secrets.MEDIAHUB_CERT_PASSWORD }}
+          UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
+          UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
           if (Test-Path "dist\GestorPresupuestario.exe") {
             .\scripts\sign_binary.ps1 -FilePath "dist\GestorPresupuestario.exe"
@@ -89,8 +89,8 @@ jobs:
       - name: Sign Inno Setup Installer
         shell: pwsh
         env:
-          MEDIAHUB_CERT_BASE64: ${{ secrets.MEDIAHUB_CERT_BASE64 }}
-          MEDIAHUB_CERT_PASSWORD: ${{ secrets.MEDIAHUB_CERT_PASSWORD }}
+          UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
+          UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
           if (Test-Path "Output\GestorDePresupuesto-Windows-Setup.exe") {
             .\scripts\sign_binary.ps1 -FilePath "Output\GestorDePresupuesto-Windows-Setup.exe"
@@ -103,7 +103,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag_name.outputs.TAG }}
-          name: MediaHub-GestorPresupuestario ${{ steps.tag_name.outputs.TAG }}
+          name: UnifySuite-GestorPresupuestario ${{ steps.tag_name.outputs.TAG }}
           files: |
             dist/GestorPresupuestario.exe
             GestorDePresupuesto-Windows.zip

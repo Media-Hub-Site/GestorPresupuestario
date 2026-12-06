@@ -1,10 +1,10 @@
 """
 Security utilities: password hashing and JWT token management.
 """
+import bcrypt
 from datetime import datetime, timedelta, timezone
 
 from jose import JWTError, jwt
-from passlib.context import CryptContext
 from sqlalchemy.orm import Session
 
 from core.config import settings
@@ -14,17 +14,26 @@ from db.database import get_db
 # ---------------------------------------------------------------------------
 # Password hashing
 # ---------------------------------------------------------------------------
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+def _prepare_password_bytes(password: str) -> bytes:
+    """Encode password and safely truncate to bcrypt's 72 bytes limit."""
+    return password.encode("utf-8")[:72]
 
 
 def hash_password(password: str) -> str:
-    """Hash a plaintext password using bcrypt."""
-    return pwd_context.hash(password)
+    """Hash a plaintext password using bcrypt directly."""
+    pw_bytes = _prepare_password_bytes(password)
+    salt = bcrypt.gensalt()
+    return bcrypt.hashpw(pw_bytes, salt).decode("utf-8")
 
 
 def verify_password(plain: str, hashed: str) -> bool:
     """Verify a plaintext password against a bcrypt hash."""
-    return pwd_context.verify(plain, hashed)
+    try:
+        pw_bytes = _prepare_password_bytes(plain)
+        hashed_bytes = hashed.encode("utf-8")
+        return bcrypt.checkpw(pw_bytes, hashed_bytes)
+    except Exception:
+        return False
 
 
 # ---------------------------------------------------------------------------

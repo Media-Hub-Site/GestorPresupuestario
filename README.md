@@ -1,4 +1,4 @@
-# MediaHub - Gestor Presupuestario (Desktop Standalone) 💎
+# UnifySuite - Gestor Presupuestario (Desktop Standalone) 💎
 
 Aplicación de escritorio 100% autónoma y nativa con **PyQt6** para la gestión de presupuestos, cuentas, liquidez y seguimiento de compras en cuotas.
 
